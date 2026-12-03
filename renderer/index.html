@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; media-src file:; style-src 'self' 'unsafe-inline'" />
+  <title>myeditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">myeditor</div>
+    <ol class="steps" id="steps">
+      <li data-step="project">프로젝트</li>
+      <li data-step="cut">컷 편집</li>
+      <li data-step="subs">자막</li>
+      <li data-step="style">스타일</li>
+    </ol>
+  </header>
+  <main id="view"></main>
+  <div id="busy" class="busy hidden">
+    <div class="busy-box">
+      <div id="busy-label">작업 중</div>
+      <div class="bar"><div id="busy-bar"></div></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <audio id="player" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

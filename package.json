@@ -1,0 +1,30 @@
+{
+  "name": "myeditor",
+  "version": "0.1.0",
+  "description": "Desktop helper that adds subtitles and silence cuts to CapCut projects, with on-device speech recognition.",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist:mac": "electron-builder --mac --arm64",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.0",
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.gardenerpark.myeditor",
+    "productName": "myeditor",
+    "files": ["main.js", "preload.js", "src/**", "renderer/**"],
+    "asarUnpack": ["node_modules/ffmpeg-static/**", "node_modules/onnxruntime-node/**"],
+    "mac": { "target": "zip", "category": "public.app-category.video" },
+    "win": { "target": "nsis" }
+  }
+}
